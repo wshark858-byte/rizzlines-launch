@@ -1,1 +1,267 @@
-PLACEHOLDER_WILL_BE_TOO_LONG
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RizzLines.mk — Coming Soon</title>
+  <meta name="description" content="RizzLines.mk launches December 5, 2026 at 09:30. Countdown is live.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070c;
+      --bg-card: #111118;
+      --text: #f4f4f8;
+      --text-muted: #9898ad;
+      --accent: #ff2d6a;
+      --accent-2: #a855f7;
+      --accent-3: #22d3ee;
+      --border: #2a2a38;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -35%; left: -25%;
+      width: 80%; height: 80%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.14) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -25%; right: -15%;
+      width: 70%; height: 70%;
+      background: radial-gradient(circle, rgba(255, 45, 106, 0.12) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 9vw, 4.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 45%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-bottom: 40px;
+      line-height: 1.5;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .timer {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      min-width: 86px;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.12);
+    }
+
+    .number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .unit {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .date {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+    .date strong { color: var(--text); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(255,45,106,0.15), rgba(168,85,247,0.15));
+      border: 1px solid rgba(255,45,106,0.35);
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: 0.95rem;
+    }
+
+    /* Unlocked state */
+    #unlocked {
+      display: none;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 18px 36px;
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(255, 45, 106, 0.4);
+      transition: all 0.2s ease;
+      margin-top: 12px;
+    }
+    .open-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(255, 45, 106, 0.5);
+    }
+
+    .footer {
+      margin-top: 60px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .footer span { color: var(--accent); }
+
+    @media (max-width: 480px) {
+      .timer { gap: 10px; }
+      .block { min-width: 70px; padding: 14px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1 class="logo">RizzLines.mk</h1>
+    
+    <div id="locked">
+      <p class="tagline">Најглатките, најсмешните и најдобрите линии.<br>Скоро тука.</p>
+      
+      <div class="label">Лансирање за</div>
+      
+      <div class="timer">
+        <div class="block">
+          <div class="number" id="days">00</div>
+          <div class="unit">денови</div>
+        </div>
+        <div class="block">
+          <div class="number" id="hours">00</div>
+          <div class="unit">часови</div>
+        </div>
+        <div class="block">
+          <div class="number" id="mins">00</div>
+          <div class="unit">минути</div>
+        </div>
+        <div class="block">
+          <div class="number" id="secs">00</div>
+          <div class="unit">секунди</div>
+        </div>
+      </div>
+
+      <p class="date">
+        <strong>5 декември 2026 · 09:30</strong><br>
+        Europe/Skopje
+      </p>
+
+      <div class="badge">🔒 Coming Soon</div>
+    </div>
+
+    <div id="unlocked">
+      <p class="tagline" style="margin-bottom: 28px;">Сајтот е отворен! 🎉</p>
+      <a class="open-btn" href="https://wshark858-byte.github.io/ultimate-rizz-gatanki/" target="_blank" rel="noopener">
+        Отвори RizzLines.mk →
+      </a>
+      <p style="margin-top: 20px; color: var(--text-muted); font-size: 0.9rem;">
+        or go to <strong>rizzlines.mk</strong> once DNS is ready
+      </p>
+    </div>
+
+    <div class="footer">
+      Направено со <span>♥</span> · Made by Бојан Јовановски
+    </div>
+  </div>
+
+  <script>
+    // Target: 5 December 2026, 09:30 Europe/Skopje (CET = UTC+1 in December)
+    const TARGET = new Date('2026-12-05T09:30:00+01:00').getTime();
+
+    function tick() {
+      const now = Date.now();
+      const diff = TARGET - now;
+
+      if (diff <= 0) {
+        document.getElementById('locked').style.display = 'none';
+        document.getElementById('unlocked').style.display = 'block';
+        document.title = 'RizzLines.mk — Open!';
+        return;
+      }
+
+      const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent  = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent  = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent  = String(secs).padStart(2, '0');
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
